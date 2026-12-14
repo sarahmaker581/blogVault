@@ -1,2 +1,2 @@
 # blogVault
-Posts in blog Vault are short, simple and mostly built for myself. I publish on blog Vault whenever an idea survives a few days of thinking. Feel free to look around blog Vault, most of it is self explanatory.
+Kevin Foster (Makassar). Turn a JSON array of `{slug,title,body}` posts into a sorted snapshot: `node index.js < posts.json > vault.json`. Test: `node test.js`. Node.js 18+; no dependencies.
