@@ -26,4 +26,13 @@ for (const post of [null, {}, { slug: '../bad', title: 'Bad', body: '' },
   assert.throws(() => buildVault([post]), /Each post needs/);
 }
 assert.throws(() => buildVault([input[0], input[0]]), /Duplicate slug/);
+
+// Sparse inputs must not silently become null entries when serialized.
+for (const posts of [new Array(1), [input[0], , input[1]]]) {
+  Object.freeze(posts);
+  assert.throws(() => buildVault(posts), {
+    name: 'TypeError',
+    message: 'Each post needs a slug, nonempty title, and body'
+  });
+}
 console.log('blogVault tests passed');

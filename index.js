@@ -10,7 +10,8 @@
 function buildVault(posts) {
   if (!Array.isArray(posts)) throw new TypeError('Expected an array of posts');
   const seen = new Set();
-  const entries = posts.map((post) => {
+  // Visit empty slots too, so sparse arrays fail post validation.
+  const entries = Array.from(posts, (post) => {
     if (!post || typeof post !== 'object' ||
         typeof post.slug !== 'string' ||
         !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(post.slug) ||
